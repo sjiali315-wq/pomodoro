@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 自定义标题栏 -->
+  <div class="titlebar">
+    <div class="titlebar-drag">
+      <span class="app-title">🍅 番茄钟</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="control-btn minimize" id="minimizeBtn" title="最小化到托盘">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect y="5" width="12" height="1.5" fill="currentColor"/></svg>
+      </button>
+      <button class="control-btn close" id="closeBtn" title="关闭">
+        <svg width="12" height="12" viewBox="0 0 12 12">
+          <path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 主内容 -->
+  <div class="container">
+    <!-- 模式切换 -->
+    <div class="mode-tabs">
+      <button class="mode-btn active" data-mode="focus" id="focusMode">专注</button>
+      <button class="mode-btn" data-mode="shortBreak" id="shortBreakMode">短休息</button>
+      <button class="mode-btn" data-mode="longBreak" id="longBreakMode">长休息</button>
+    </div>
+
+    <!-- 进度环 + 倒计时 -->
+    <div class="timer-section">
+      <svg class="progress-ring" width="260" height="260" viewBox="0 0 260 260">
+        <defs>
+          <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#eb5c54"/>
+            <stop offset="100%" stop-color="#ef9951"/>
+          </linearGradient>
+        </defs>
+        <!-- 背景圆环 -->
+        <circle
+          cx="130" cy="130" r="115"
+          fill="none"
+          stroke="rgba(255,255,255,0.08)"
+          stroke-width="10"
+        />
+        <!-- 进度圆环 -->
+        <circle
+          cx="130" cy="130" r="115"
+          fill="none"
+          stroke="url(#progressGradient)"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-dasharray="722.56"
+          stroke-dashoffset="0"
+          class="progress-circle"
+          transform="rotate(-90, 130, 130)"
+        />
+      </svg>
+      <div class="timer-display">
+        <span class="time" id="timerDisplay">25:00</span>
+        <span class="phase-label" id="phaseLabel">准备开始</span>
+      </div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="control-btn primary" id="startBtn">
+        <span class="btn-icon">▶</span>
+        <span class="btn-text">开始</span>
+      </button>
+      <button class="control-btn secondary" id="resetBtn">
+        <span class="btn-icon">↺</span>
+        <span class="btn-text">重置</span>
+      </button>
+    </div>
+
+    <!-- 统计 -->
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-number" id="pomodoroCount">0</span>
+        <span class="stat-label">已完成</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" id="todayCount">0</span>
+        <span class="stat-label">今日目标</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" id="totalMinutes">0</span>
+        <span class="stat-label">总分钟</span>
+      </div>
+    </div>
+
+    <!-- 待办事项 -->
+    <div class="todo-section">
+      <div class="todo-header">
+        <span>待办事项</span>
+        <button class="todo-add-btn" id="addTodoBtn">+ 添加</button>
+      </div>
+      <div class="todo-list" id="todoList">
+        <!-- 待办项由 JS 动态生成 -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

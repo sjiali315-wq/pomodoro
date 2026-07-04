@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sips -g pixelWidth -g pixelHeight \"/Users/jiali/Downloads/iShot_2026-07-04_20.43.07.png\")",
+      "mcp__ide__executeCode",
+      "Bash(python3 *)",
+      "Bash(node -e ' *)",
+      "Bash(pip3 install *)",
+      "Bash(npm start *)",
+      "Bash(git --version)",
+      "Bash(git config *)",
+      "Read(//Users/jiali/.ssh/**)",
+      "Bash(gh --version)",
+      "Bash(ssh -T git@github.com)",
+      "Bash(brew --version)",
+      "Bash(brew install *)",
+      "Bash(gh auth *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
